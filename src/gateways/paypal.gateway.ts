@@ -4,7 +4,9 @@ import { PaymentInput, PaymentResult } from "../types/payment.types"
 import { env } from "../config/env"
 
 export class PaypalGateway implements PaymentGateway {
+  name = "gateway2"
   async processPayment(data: PaymentInput): Promise<PaymentResult> {
+
     try {
 
       const response = await axios.post(

@@ -4,6 +4,7 @@ import { PaymentInput, PaymentResult } from "../types/payment.types"
 import { env } from "../config/env"
 
 export class StripeGateway implements PaymentGateway {
+  name = "gateway1"
 
   async processPayment(data: PaymentInput): Promise<PaymentResult> {
 
