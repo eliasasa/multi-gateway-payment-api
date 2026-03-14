@@ -10,7 +10,10 @@ export class PaymentController {
 
       const payment = await paymentService.createPayment(req.body)
 
-      return res.status(201).json(payment)
+      res.status(201).json({
+        message: "Payment processed successfully",
+        data: payment
+      })
 
     } catch (error) {
 
@@ -24,8 +27,9 @@ export class PaymentController {
   getAll(req: Request, res: Response) {
     const payments = paymentService.getAllPayments()
 
-    return res.json(payments)
-
+    return res.json({
+      data: payments
+    })
   }
 
   getById(req: Request<{ id: string }>, res: Response) {

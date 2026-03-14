@@ -13,21 +13,18 @@ export class PaymentService {
     ]
 
     for (const gateway of gateways) {
-      console.log("Trying Stripe gateway...")
-
       try {
+        console.log(`Trying gateway: ${gateway.name}`)
 
         const result = await gateway.processPayment(data)
 
+        console.log(`Payment approved by ${gateway.name}`)
+
         savePayment(result)
-        console.log("Stripe payment success")
 
         return result
-
       } catch (error) {
-
-        console.log("Gateway failed, trying next...")
-
+        console.log(`Gateway ${gateway.name} failed`)
       }
 
     }
